@@ -1,0 +1,3 @@
+# Notice
+
+The data files come from the sources named in README.md and keep their own terms (EDQM: credit, no alteration, disclaimer; FDA: public domain). The EDQM/Council of Europe bears no liability for any consequence arising from the use of the EDQM data. FDA, EDQM and the Council of Europe have not reviewed, endorsed or verified these files. Calculated columns (for example `lossOfExclusivityDate`) are not official fields. The script `build_data.py` is released under the MIT License.
