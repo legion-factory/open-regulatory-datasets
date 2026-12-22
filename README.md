@@ -1,12 +1,12 @@
 # Open regulatory datasets: EDQM CEP, FDA Orange Book, Paragraph IV, OPDP untitled letters
 
-Small, free snapshots of public regulatory data from the pharma and drug-patent world, as CSV and JSON. Taken on **7 December 2026**. They are meant for a quick look, a prototype or a spreadsheet; each file links to an Apify Actor that returns the **full and fresh** version of the same data.
+Small, free snapshots of public regulatory data from the pharma and drug-patent world, as CSV and JSON. **Updated December 2026** (taken on 22 December 2026). They are meant for a quick look, a prototype or a spreadsheet; each file links to an Apify Actor that returns the **full and fresh** version of the same data.
 
 | File (CSV + JSON in `data/`) | What it is | Rows | Source | Fresh and full data |
 | --- | --- | --- | --- | --- |
-| `edqm-cep-certificates-newest-500` | The 500 most recently issued Certificates of Suitability (CEP) to the European Pharmacopoeia, issued 2026-09-11 to 2026-12-04, all with status Valid | 500 of 9,609 | [EDQM Certification Online Database](https://extranet.edqm.eu/publications/recherches_CEP.shtml), daily file | [EDQM CEP Actor](https://apify.com/viktorov_aa/edqm-cep-certificates) |
-| `fda-orange-book-loe-2027-2030` | Prescription new-drug (NDA) product strengths in the Orange Book whose loss-of-exclusivity date falls in 2027 to 2030, with patents and exclusivity | 400 of 416 matching | [FDA Orange Book data files](https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files), October 2026 edition (file dated 2026-11-13) | [FDA Orange Book Actor](https://apify.com/viktorov_aa/fda-orange-book) |
-| `fda-paragraph-iv-newest-300` | The 300 most recent entries with a dated first submission in the FDA Paragraph IV certifications list (submissions back to 2021-06-01), with ANDA counts and 180-day exclusivity status | 300 of 1,650 | [FDA Paragraph IV list](https://www.fda.gov/drugs/abbreviated-new-drug-application-anda/patent-certifications-and-suitability-petitions), list of 10/27/2026 | [FDA Paragraph IV Actor](https://apify.com/viktorov_aa/fda-paragraph-iv-scraper) |
+| `edqm-cep-certificates-newest-500` | The 500 most recently issued Certificates of Suitability (CEP) to the European Pharmacopoeia, issued 2026-09-28 to 2026-12-18, all with status Valid | 500 of 9,640 | [EDQM Certification Online Database](https://extranet.edqm.eu/publications/recherches_CEP.shtml), daily file | [EDQM CEP Actor](https://apify.com/viktorov_aa/edqm-cep-certificates) |
+| `fda-orange-book-loe-2027-2030` | Prescription new-drug (NDA) product strengths in the Orange Book whose loss-of-exclusivity date falls in 2027 to 2030, with patents and exclusivity | 400 of 414 matching | [FDA Orange Book data files](https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files), November 2026 edition (file dated 2026-12-11) | [FDA Orange Book Actor](https://apify.com/viktorov_aa/fda-orange-book) |
+| `fda-paragraph-iv-newest-300` | The 300 most recent entries with a dated first submission in the FDA Paragraph IV certifications list (submissions back to 2021-08-16), with ANDA counts and 180-day exclusivity status | 300 of 1,661 | [FDA Paragraph IV list](https://www.fda.gov/drugs/abbreviated-new-drug-application-anda/patent-certifications-and-suitability-petitions), list of 7 December 2026 | [FDA Paragraph IV Actor](https://apify.com/viktorov_aa/fda-paragraph-iv-scraper) |
 | `fda-opdp-untitled-letters-full-table` | The whole public FDA OPDP untitled-letters table (letters on prescription-drug promotion), 2017-05-18 to 2026-11-25, with links to the letter PDFs | 122 (complete) | [FDA untitled letters page](https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters) | [FDA OPDP Untitled Letters Actor](https://apify.com/viktorov_aa/fda-untitled-letters) |
 
 ## Terms of the source data
@@ -28,18 +28,41 @@ In the CSV files, list and object columns are stored as compact JSON text.
 
 ## How these files were made
 
-Each file is the output of the matching Actor (source code in [legion-factory/apify-actors](https://github.com/legion-factory/apify-actors), `python-actors/`), run once against the official source on 7 December 2026 with a row limit, then written to CSV and JSON by `build_data.py` in this repository. Nothing was edited by hand.
+Each file is the output of the matching Actor (source code in [legion-factory/apify-actors](https://github.com/legion-factory/apify-actors), `python-actors/`), run once against the official source on 22 December 2026 (same parsing code, run locally), cut to a row limit, then written to CSV and JSON by `build_data.py` in this repository. Nothing was edited by hand.
 
 ## Need the full or fresh data?
 
 These files are a snapshot and will go stale. The Actors read the official source on every run, can filter by substance, holder, country, date or status, and have a monitor mode that returns only new or changed rows:
 
-- [EDQM CEP certificates](https://apify.com/viktorov_aa/edqm-cep-certificates): all 9,609 certificates, filter by substance, holder, country, status.
+- [EDQM CEP certificates](https://apify.com/viktorov_aa/edqm-cep-certificates): all 9,640 certificates, filter by substance, holder, country, status.
 - [FDA Orange Book: patents, exclusivity, LOE calendar](https://apify.com/viktorov_aa/fda-orange-book)
 - [FDA Paragraph IV certifications](https://apify.com/viktorov_aa/fda-paragraph-iv-scraper)
 - [FDA OPDP untitled letters](https://apify.com/viktorov_aa/fda-untitled-letters)
 - Related: [FDA warning letters](https://apify.com/viktorov_aa/fda-warning-letters), [FDA drug master files](https://apify.com/viktorov_aa/fda-drug-master-files-scraper), [EMA medicines and EPAR](https://apify.com/viktorov_aa/ema-epar), [SEC no-action letters](https://apify.com/viktorov_aa/sec-no-action-letters)
 
 The Actors are pay-per-result and Apify's free plan includes monthly credit for small runs. Found an error in a file or want another slice? Open an issue here.
+
+## Get fresh data with your AI agent
+
+**Need fresher data?** Send this page to your AI agent, or paste this prompt:
+
+> Fetch the latest <EDQM CEP / FDA Orange Book / FDA Paragraph IV / OPDP untitled letters> data using the matching Apify Actor from https://github.com/legion-factory/open-regulatory-datasets and export it as CSV/JSON.
+
+<details>
+<summary>For AI agents: Apify MCP and API quick reference</summary>
+
+- **Apify MCP endpoint:** `https://mcp.apify.com`
+- **REST API (sync dataset items, needs your Apify token):** `POST https://api.apify.com/v2/acts/viktorov_aa~<actor-slug>/run-sync-get-dataset-items`
+
+| Actor ID | Store page | Minimal JSON input |
+| --- | --- | --- |
+| `viktorov_aa/edqm-cep-certificates` | https://apify.com/viktorov_aa/edqm-cep-certificates | `{"maxRecords": 25}` |
+| `viktorov_aa/fda-orange-book` | https://apify.com/viktorov_aa/fda-orange-book | `{"maxProducts": 25}` |
+| `viktorov_aa/fda-paragraph-iv-scraper` | https://apify.com/viktorov_aa/fda-paragraph-iv-scraper | `{"maxRecords": 25}` |
+| `viktorov_aa/fda-untitled-letters` | https://apify.com/viktorov_aa/fda-untitled-letters | `{"maxLetters": 25}` |
+
+The key output fields are the column headers of the matching file in `data/`. The Actors are pay-per-result and maintained by the publisher of this repository.
+
+</details>
 
 Published by [Legion Factory](https://legion-factory.dev/actors/).

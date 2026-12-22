@@ -408,20 +408,6 @@
   "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
  },
  {
-  "issuedDate": "2025-09-09",
-  "company": "GlaxoSmithKline LLC",
-  "normalizedCompany": "GlaxoSmithKline",
-  "product": "NDA 215499 APRETUDE (cabotegravir extended-release injectable suspension), for intramuscular use",
-  "issue": "NDA 215499 APRETUDE (cabotegravir extended-release injectable suspension), for intramuscular use",
-  "letterUrl": "https://www.fda.gov/media/189906/download?attachment",
-  "promotionalMaterialUrls": [
-   "https://www.fda.gov/media/189907/download?attachment"
-  ],
-  "responseLetterUrl": null,
-  "closeoutLetterUrl": "https://www.fda.gov/media/190308/download?attachment",
-  "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
- },
- {
   "issuedDate": "2025-09-30",
   "company": "SK Life Science, Inc.",
   "normalizedCompany": "SK Life Science",
@@ -460,20 +446,6 @@
   "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
  },
  {
-  "issuedDate": "2025-09-09",
-  "company": "Aadi Bioscience",
-  "normalizedCompany": "Aadi Bioscience",
-  "product": "FYARRO™ (sirolimus protein-bound particles for injectable suspension) (albuminbound), for intravenous use",
-  "issue": "FYARRO™ (sirolimus protein-bound particles for injectable suspension) (albuminbound), for intravenous use",
-  "letterUrl": "https://www.fda.gov/media/188963/download?attachment",
-  "promotionalMaterialUrls": [
-   "https://www.fda.gov/media/188964/download?attachment"
-  ],
-  "responseLetterUrl": null,
-  "closeoutLetterUrl": "https://www.fda.gov/media/189938/download?attachment",
-  "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
- },
- {
   "issuedDate": "2025-09-23",
   "company": "Novartis Pharmaceuticals Corporation",
   "normalizedCompany": "Novartis",
@@ -485,6 +457,34 @@
   ],
   "responseLetterUrl": null,
   "closeoutLetterUrl": "https://www.fda.gov/media/190080/download?attachment",
+  "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
+ },
+ {
+  "issuedDate": "2025-09-09",
+  "company": "GlaxoSmithKline LLC",
+  "normalizedCompany": "GlaxoSmithKline",
+  "product": "NDA 215499 APRETUDE (cabotegravir extended-release injectable suspension), for intramuscular use",
+  "issue": "NDA 215499 APRETUDE (cabotegravir extended-release injectable suspension), for intramuscular use",
+  "letterUrl": "https://www.fda.gov/media/189906/download?attachment",
+  "promotionalMaterialUrls": [
+   "https://www.fda.gov/media/189907/download?attachment"
+  ],
+  "responseLetterUrl": null,
+  "closeoutLetterUrl": "https://www.fda.gov/media/190308/download?attachment",
+  "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
+ },
+ {
+  "issuedDate": "2025-09-09",
+  "company": "Aadi Bioscience",
+  "normalizedCompany": "Aadi Bioscience",
+  "product": "FYARRO™ (sirolimus protein-bound particles for injectable suspension) (albuminbound), for intravenous use",
+  "issue": "FYARRO™ (sirolimus protein-bound particles for injectable suspension) (albuminbound), for intravenous use",
+  "letterUrl": "https://www.fda.gov/media/188963/download?attachment",
+  "promotionalMaterialUrls": [
+   "https://www.fda.gov/media/188964/download?attachment"
+  ],
+  "responseLetterUrl": null,
+  "closeoutLetterUrl": "https://www.fda.gov/media/189938/download?attachment",
   "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
  },
  {
@@ -1292,20 +1292,6 @@
   "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
  },
  {
-  "issuedDate": "2023-06-07",
-  "company": "Xeris Pharmaceuticals, Inc.",
-  "normalizedCompany": "Xeris",
-  "product": "NDA 214133 RECORLEV (levoketoconazole) tablets, oral",
-  "issue": "NDA 214133 RECORLEV (levoketoconazole) tablets, oral",
-  "letterUrl": "https://www.fda.gov/media/169419/download?attachment",
-  "promotionalMaterialUrls": [
-   "https://www.fda.gov/media/169418/download?attachment"
-  ],
-  "responseLetterUrl": null,
-  "closeoutLetterUrl": "https://www.fda.gov/media/170996/download?attachment",
-  "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
- },
- {
   "issuedDate": "2023-08-11",
   "company": "Exeltis USA Inc.",
   "normalizedCompany": "Exeltis",
@@ -1320,17 +1306,31 @@
   "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
  },
  {
-  "issuedDate": "2022-01-19",
-  "company": "Eli Lilly & Company",
-  "normalizedCompany": "Eli Lilly",
-  "product": "BLA 125469 TRULICITY® (dulaglutide) injection, for subcutaneous use",
-  "issue": "BLA 125469 TRULICITY® (dulaglutide) injection, for subcutaneous use",
-  "letterUrl": "https://www.fda.gov/media/155627/download?attachment",
+  "issuedDate": "2023-06-07",
+  "company": "Xeris Pharmaceuticals, Inc.",
+  "normalizedCompany": "Xeris",
+  "product": "NDA 214133 RECORLEV (levoketoconazole) tablets, oral",
+  "issue": "NDA 214133 RECORLEV (levoketoconazole) tablets, oral",
+  "letterUrl": "https://www.fda.gov/media/169419/download?attachment",
   "promotionalMaterialUrls": [
-   "https://www.fda.gov/media/155628/download?attachment"
+   "https://www.fda.gov/media/169418/download?attachment"
   ],
   "responseLetterUrl": null,
-  "closeoutLetterUrl": "https://www.fda.gov/media/156514/download?attachment",
+  "closeoutLetterUrl": "https://www.fda.gov/media/170996/download?attachment",
+  "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
+ },
+ {
+  "issuedDate": "2022-06-02",
+  "company": "Althera Pharmaceuticals",
+  "normalizedCompany": "Althera",
+  "product": "NDA 213072 ROSZET (rosuvastatin ezetimibe) tables, for oral use",
+  "issue": "NDA 213072 ROSZET (rosuvastatin ezetimibe) tables, for oral use",
+  "letterUrl": "https://www.fda.gov/media/158997/download?attachment",
+  "promotionalMaterialUrls": [
+   "https://www.fda.gov/media/158998/download?attachment"
+  ],
+  "responseLetterUrl": null,
+  "closeoutLetterUrl": "https://www.fda.gov/media/160679/download?attachment",
   "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
  },
  {
@@ -1349,17 +1349,17 @@
   "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
  },
  {
-  "issuedDate": "2022-06-02",
-  "company": "Althera Pharmaceuticals",
-  "normalizedCompany": "Althera",
-  "product": "NDA 213072 ROSZET (rosuvastatin ezetimibe) tables, for oral use",
-  "issue": "NDA 213072 ROSZET (rosuvastatin ezetimibe) tables, for oral use",
-  "letterUrl": "https://www.fda.gov/media/158997/download?attachment",
+  "issuedDate": "2022-01-19",
+  "company": "Eli Lilly & Company",
+  "normalizedCompany": "Eli Lilly",
+  "product": "BLA 125469 TRULICITY® (dulaglutide) injection, for subcutaneous use",
+  "issue": "BLA 125469 TRULICITY® (dulaglutide) injection, for subcutaneous use",
+  "letterUrl": "https://www.fda.gov/media/155627/download?attachment",
   "promotionalMaterialUrls": [
-   "https://www.fda.gov/media/158998/download?attachment"
+   "https://www.fda.gov/media/155628/download?attachment"
   ],
   "responseLetterUrl": null,
-  "closeoutLetterUrl": "https://www.fda.gov/media/160679/download?attachment",
+  "closeoutLetterUrl": "https://www.fda.gov/media/156514/download?attachment",
   "sourceUrl": "https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters"
  },
  {
