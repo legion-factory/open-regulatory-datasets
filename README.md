@@ -28,7 +28,7 @@ In the CSV files, list and object columns are stored as compact JSON text.
 
 ## How these files were made
 
-Each file is the output of the matching Actor (source code in [legion-factory/apify-actors](https://github.com/legion-factory/apify-actors), `python-actors/`), run once against the official source on 22 December 2026 (same parsing code, run locally), cut to a row limit, then written to CSV and JSON by `build_data.py` in this repository. Nothing was edited by hand.
+Each file is the output of the matching Actor (source code in [legion-factory/apify-actors](https://github.com/legion-factory/apify-actors), `python-actors/`), run once against the official source on 22 December 2026 (same parsing code, run locally), then filtered and cut to a row limit and written to CSV and JSON by `build_data.py` in this repository. Nothing was edited by hand.
 
 ## Need the full or fresh data?
 
