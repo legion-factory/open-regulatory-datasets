@@ -24,3 +24,5 @@ p=[r for r in rows('fda-paragraph-iv') if str(r['submissionDate'] or '')[:2]=='2
 p=sorted(p,key=lambda r:str(r['submissionDate']),reverse=True)[:300]; write('fda-paragraph-iv-newest-300',p)
 o=[r for r in rows('fda-orange-book') if r.get('applicationType')=='N' and str(r.get('marketingStatus')).upper()=='RX' and r.get('loeYear') and 2027<=int(r['loeYear'])<=2030]
 o.sort(key=lambda r:(str(r['lossOfExclusivityDate']),r['ingredient'])); print('orange matching',len(o)); write('fda-orange-book-loe-2027-2030',o[:400])
+m=[r for r in rows('ema-epar') if r.get('medicineStatus')=='Authorised' and r.get('marketingAuthorisationDate')]
+m.sort(key=lambda r:(str(r['marketingAuthorisationDate']), str(r['name'])), reverse=True); print('ema authorised with date',len(m)); write('ema-epar-newest-authorised-300',m[:300])

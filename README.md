@@ -1,6 +1,6 @@
-# Open regulatory datasets: EDQM CEP, FDA Orange Book, Paragraph IV, OPDP untitled letters
+# Open regulatory datasets: EDQM CEP, FDA Orange Book, Paragraph IV, OPDP untitled letters, EMA medicines
 
-Small, free snapshots of public regulatory data from the pharma and drug-patent world, as CSV and JSON. **Updated December 2026** (taken on 22 December 2026). They are meant for a quick look, a prototype or a spreadsheet; each file links to an Apify Actor that returns the **full and fresh** version of the same data.
+Small, free snapshots of public regulatory data from the pharma and drug-patent world, as CSV and JSON. **Updated December 2026** (FDA and EDQM files taken on 22 December 2026, EMA files on 23 December 2026). They are meant for a quick look, a prototype or a spreadsheet; each file links to an Apify Actor that returns the **full and fresh** version of the same data.
 
 | File (CSV + JSON in `data/`) | What it is | Rows | Source | Fresh and full data |
 | --- | --- | --- | --- | --- |
@@ -8,6 +8,7 @@ Small, free snapshots of public regulatory data from the pharma and drug-patent 
 | `fda-orange-book-loe-2027-2030` | Prescription new-drug (NDA) product strengths in the Orange Book whose loss-of-exclusivity date falls in 2027 to 2030, with patents and exclusivity | 400 of 414 matching | [FDA Orange Book data files](https://www.fda.gov/drugs/drug-approvals-and-databases/orange-book-data-files), November 2026 edition (file dated 2026-12-11) | [FDA Orange Book Actor](https://apify.com/viktorov_aa/fda-orange-book) |
 | `fda-paragraph-iv-newest-300` | The 300 most recent entries with a dated first submission in the FDA Paragraph IV certifications list (submissions back to 2021-08-16), with ANDA counts and 180-day exclusivity status | 300 of 1,661 | [FDA Paragraph IV list](https://www.fda.gov/drugs/abbreviated-new-drug-application-anda/patent-certifications-and-suitability-petitions), list of 7 December 2026 | [FDA Paragraph IV Actor](https://apify.com/viktorov_aa/fda-paragraph-iv-scraper) |
 | `fda-opdp-untitled-letters-full-table` | The whole public FDA OPDP untitled-letters table (letters on prescription-drug promotion), 2017-05-18 to 2026-11-25, with links to the letter PDFs | 122 (complete) | [FDA untitled letters page](https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters) | [FDA OPDP Untitled Letters Actor](https://apify.com/viktorov_aa/fda-untitled-letters) |
+| `ema-epar-newest-authorised-300` | The 300 most recently authorised medicines in the official EMA medicines list (marketing authorisation dates 2023-11-06 to 2026-12-09, all human), with INN, ATC code, holder, regulatory flags and EPAR document counts | 300 of 2,778 (1,571 authorised with a date) | [EMA JSON data dumps](https://www.ema.europa.eu/en/about-us/about-website/download-website-data-json-data-format), medicines dump of 2026-12-23 06:07 UTC | [EMA Medicines and EPAR Actor](https://apify.com/viktorov_aa/ema-epar) |
 
 ## Terms of the source data
 
@@ -15,6 +16,7 @@ Checked on 7 December 2026 before publishing. This is not legal advice; check th
 
 - **EDQM (CEP).** EDQM states on its database page that all information "may be freely used, including for the commercial purposes, provided that proper credit to the data base is given, the original information is not altered or distorted, and such use is accompanied by the disclaimer that the EDQM/Council of Europe bears no liability for any consequence arising from such use." Credit: **EDQM / Council of Europe, Certification Online Database**. **The EDQM/Council of Europe bears no liability for any consequence arising from the use of this data.** Every row keeps the original text in the `*Text` fields and the credit in `source`. The ISO dates are a convenience copy. Please keep the credit and the disclaimer if you reuse the file.
 - **FDA (Orange Book, Paragraph IV list, untitled letters).** FDA states that, unless otherwise noted, the contents of fda.gov are not copyrighted, are in the public domain and may be reused without permission; credit is appreciated but not required ([FDA website policies](https://www.fda.gov/about-fda/about-website/website-policies)). The `lossOfExclusivityDate` and `loeYear` columns in the Orange Book file are **calculated by the Actor** from patent and exclusivity dates; they are not an FDA field and not legal or investment advice. FDA recommends linking to the source because the data changes; every row has a `sourceUrl`.
+- **EMA (medicines and EPAR documents).** EMA's [legal notice](https://www.ema.europa.eu/en/about-us/legal-notice) states: "Information and documents made available on EMA's webpages are public and may be reproduced and / or distributed, totally or in part, irrespective of the means and / or the formats used, for non-commercial and commercial purposes, provided that EMA is always acknowledged as the source of the material. Such acknowledgement must be included in each copy of the material." Credit: **European Medicines Agency (EMA)**, official JSON dumps, https://www.ema.europa.eu/en/about-us/about-website/download-website-data-json-data-format. EMA has not reviewed or endorsed this file. Checked on 23 December 2026.
 - **SEC no-action letters.** Not included here. They are on the SEC website and the [SEC letters Actor](https://apify.com/viktorov_aa/sec-no-action-letters) reads them, but I did not find an explicit redistribution statement I was willing to rely on, so there is no sample file.
 
 ## Columns
@@ -24,11 +26,13 @@ Checked on 7 December 2026 before publishing. This is not legal advice; check th
 - **Paragraph IV:** `drugName`, `dosageForm`, `strength`, `rldNda`, `submissionDate`, `andaCount`, `exclusivityStatus`, `exclusivityDecisionDate`, `firstApplicantApprovalDate`, `firstCommercialMarketingDate`, `lastQualifyingPatentExpiry`, `listTitle`, `sourceUrl`.
 - **Untitled letters:** `issuedDate`, `company`, `normalizedCompany`, `product`, `issue`, `letterUrl`, `promotionalMaterialUrls`, `responseLetterUrl`, `closeoutLetterUrl`, `sourceUrl`.
 
+- **EMA:** `category`, `name`, `emaProductNumber`, `medicineStatus`, `inn`, `activeSubstance`, `therapeuticArea` (JSON list), `atcCode`/`atcvetCode`, `pharmacotherapeuticGroup`, `holder`, `marketingAuthorisationDate`, `europeanCommissionDecisionDate`, `lastUpdatedDate`, flags `orphanMedicine`, `biosimilar`, `generic`, `advancedTherapy`, `conditionalApproval`, `primePriorityMedicine`, `additionalMonitoring`, `documentCount`, `hasPublicAssessmentReport`, `hasProductInformation`, `medicineUrl`, `dumpTimestamp`, `sourceUrl`.
+
 In the CSV files, list and object columns are stored as compact JSON text.
 
 ## How these files were made
 
-Each file is the output of the matching Actor (source code in [legion-factory/apify-actors](https://github.com/legion-factory/apify-actors), `python-actors/`), run once against the official source on 22 December 2026 (same parsing code, run locally), then filtered and cut to a row limit and written to CSV and JSON by `build_data.py` in this repository. Nothing was edited by hand.
+Each file is the output of the matching Actor (source code in [legion-factory/apify-actors](https://github.com/legion-factory/apify-actors), `python-actors/`), run once against the official source on 22 December 2026, and for EMA on 23 December 2026 (same parsing code, run locally), then filtered and cut to a row limit and written to CSV and JSON by `build_data.py` in this repository. Nothing was edited by hand.
 
 ## Need the full or fresh data?
 
@@ -38,15 +42,16 @@ These files are a snapshot and will go stale. The Actors read the official sourc
 - [FDA Orange Book: patents, exclusivity, LOE calendar](https://apify.com/viktorov_aa/fda-orange-book)
 - [FDA Paragraph IV certifications](https://apify.com/viktorov_aa/fda-paragraph-iv-scraper)
 - [FDA OPDP untitled letters](https://apify.com/viktorov_aa/fda-untitled-letters)
-- Related: [FDA warning letters](https://apify.com/viktorov_aa/fda-warning-letters), [FDA drug master files](https://apify.com/viktorov_aa/fda-drug-master-files-scraper), [EMA medicines and EPAR](https://apify.com/viktorov_aa/ema-epar), [SEC no-action letters](https://apify.com/viktorov_aa/sec-no-action-letters)
+- [EMA medicines and EPAR](https://apify.com/viktorov_aa/ema-epar): all 2,778 medicines with the EPAR document catalog, filter by name, INN, ATC, holder, status or type.
+- Related: [FDA warning letters](https://apify.com/viktorov_aa/fda-warning-letters), [FDA drug master files](https://apify.com/viktorov_aa/fda-drug-master-files-scraper), [SEC no-action letters](https://apify.com/viktorov_aa/sec-no-action-letters)
 
 The Actors are pay-per-result and Apify's free plan includes monthly credit for small runs. Found an error in a file or want another slice? Open an issue here.
 
 ## Get fresh data with your AI agent
 
-**Need fresher data?** Send this page to your AI agent, or paste this prompt:
+**Need fresh data?** Send this page to your AI agent, or paste this prompt:
 
-> Fetch the latest <EDQM CEP / FDA Orange Book / FDA Paragraph IV / OPDP untitled letters> data using the matching Apify Actor from https://github.com/legion-factory/open-regulatory-datasets and export it as CSV/JSON.
+> Fetch the latest <EDQM CEP / FDA Orange Book / FDA Paragraph IV / OPDP untitled letters / EMA medicines and EPAR> data using the matching Apify Actor from https://github.com/legion-factory/open-regulatory-datasets and export it as CSV/JSON.
 
 <details>
 <summary>For AI agents: Apify MCP and API quick reference</summary>
@@ -60,6 +65,7 @@ The Actors are pay-per-result and Apify's free plan includes monthly credit for 
 | `viktorov_aa/fda-orange-book` | https://apify.com/viktorov_aa/fda-orange-book | `{"maxProducts": 25}` |
 | `viktorov_aa/fda-paragraph-iv-scraper` | https://apify.com/viktorov_aa/fda-paragraph-iv-scraper | `{"maxRecords": 25}` |
 | `viktorov_aa/fda-untitled-letters` | https://apify.com/viktorov_aa/fda-untitled-letters | `{"maxLetters": 25}` |
+| `viktorov_aa/ema-epar` | https://apify.com/viktorov_aa/ema-epar | `{"maxMedicines": 25}` (full list: `{"category": "any", "medicineStatus": "any", "maxMedicines": 10000}`) |
 
 The key output fields are the column headers of the matching file in `data/`. The Actors are pay-per-result and maintained by the publisher of this repository.
 
