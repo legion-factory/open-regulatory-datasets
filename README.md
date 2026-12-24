@@ -10,6 +10,18 @@ Small, free snapshots of public regulatory data from the pharma and drug-patent 
 | `fda-opdp-untitled-letters-full-table` | The whole public FDA OPDP untitled-letters table (letters on prescription-drug promotion), 2017-05-18 to 2026-11-25, with links to the letter PDFs | 122 (complete) | [FDA untitled letters page](https://www.fda.gov/drugs/warning-letters-and-notice-violation-letters-pharmaceutical-companies/untitled-letters) | [FDA OPDP Untitled Letters Actor](https://apify.com/viktorov_aa/fda-untitled-letters) |
 | `ema-epar-newest-authorised-300` | The 300 most recently authorised medicines in the official EMA medicines list (marketing authorisation dates 2023-11-06 to 2026-12-09, all human), with INN, ATC code, holder, regulatory flags and EPAR document counts | 300 of 2,778 (1,571 authorised with a date) | [EMA JSON data dumps](https://www.ema.europa.eu/en/about-us/about-website/download-website-data-json-data-format), medicines dump of 2026-12-23 06:07 UTC | [EMA Medicines and EPAR Actor](https://apify.com/viktorov_aa/ema-epar) |
 
+## Get a fresh snapshot
+
+The script [`refresh_latest.py`](refresh_latest.py) in this repository runs the matching Apify Actor for any of the five datasets on your own Apify account and saves a fresh copy as CSV or JSON:
+
+```bash
+export APIFY_TOKEN=...                          # your own Apify API token
+python refresh_latest.py --list                 # datasets and their Actors
+python refresh_latest.py fda-orange-book        # 25 rows by default; --limit N for more, --out fresh.json for JSON
+```
+
+The Actors are pay-per-result and each run is charged to your Apify account. On the Free plan the default 25-row run costs about $0.025 (EDQM CEP), $0.05 (Orange Book, Paragraph IV, EMA) or $0.125 (OPDP untitled letters). The script uses only the Python standard library.
+
 ## Terms of the source data
 
 Checked on 7 December 2026 before publishing. This is not legal advice; check the source terms for your own use.
