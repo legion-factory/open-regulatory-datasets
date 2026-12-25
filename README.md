@@ -93,6 +93,6 @@ Copy-paste n8n workflow and MCP config for weekly new UK visa sponsors: [templat
 - FDA Orange Book: [More from Legion Factory: our Apify actors and ready-made examples](https://legion-factory.dev/actors/?utm_source=github&utm_medium=dataset&utm_campaign=fda-orange-book) (Legion Factory)
 - FDA Paragraph IV: [Export the FDA Paragraph IV certifications list: a ready-made example on Legion Factory](https://legion-factory.dev/actors/export-fda-paragraph-iv-list/?utm_source=github&utm_medium=dataset&utm_campaign=fda-paragraph-iv) (Legion Factory)
 - FDA OPDP untitled letters: [52 letters on one day: what FDA’s untitled-letter table shows](https://legion-factory.dev/blog/en/products/fda-untitled-letters-sept-2025/?utm_source=github&utm_medium=dataset&utm_campaign=fda-opdp-untitled-letters) (Legion Factory blog)
-- EMA medicines and EPAR: [The official EMA dump: 2,765 medicines and an EPAR report for 1,277 of 1,569](https://legion-factory.dev/blog/en/products/ema-epar/?utm_source=github&utm_medium=dataset&utm_campaign=ema-epar) (Legion Factory blog)
+- EMA medicines and EPAR: [The official EMA dump: 2,765 medicines and an EPAR report for 1,277 of 1,569](https://legion-factory.dev/blog/en/products/ema-epar-open-dataset/?utm_source=github&utm_medium=dataset&utm_campaign=ema-epar) (Legion Factory blog)
 
 Published by [Legion Factory](https://legion-factory.dev/actors/).
