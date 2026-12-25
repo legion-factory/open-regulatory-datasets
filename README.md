@@ -83,4 +83,8 @@ The key output fields are the column headers of the matching file in `data/`. Th
 
 </details>
 
+## Automation templates
+
+Copy-paste n8n workflow and MCP config for weekly new UK visa sponsors: [templates/uk-visa-sponsor-register-weekly-new-sponsors](templates/uk-visa-sponsor-register-weekly-new-sponsors/). Actor: [UK Visa Sponsor Register](https://apify.com/viktorov_aa/uk-visa-sponsor-register?utm_source=github&utm_medium=template&utm_campaign=uk-visa-sponsor-register).
+
 Published by [Legion Factory](https://legion-factory.dev/actors/).

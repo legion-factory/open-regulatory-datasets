@@ -1,0 +1,123 @@
+{
+  "description": "Rows with changeType 'added' from a real changes-mode comparison of the GOV.UK register of 2026-12-11 with the register of 2026-12-15 (4 days, not a full week). 5 of 187 added rows shown; only clearly corporate names (Limited/Ltd) are included. Names of removed or downgraded sponsors are not shown.",
+  "source": "samples/uk-visa-sponsor-register/changes_full_2026-12-11_to_2026-12-15.json (computed with the Actor's own diff code)",
+  "allChangeCounts": {
+    "removed": 263,
+    "rating_downgraded": 3,
+    "added": 187,
+    "rating_upgraded": 6,
+    "routes_changed": 2
+  },
+  "addedRowsShown": [
+    {
+      "changeType": "added",
+      "organisationName": "515 Capital Limited",
+      "townCity": "London",
+      "county": null,
+      "previousLicences": null,
+      "currentLicences": [
+        "Worker (A rating)"
+      ],
+      "routesAdded": [
+        "Skilled Worker"
+      ],
+      "routesRemoved": [],
+      "workerRating": "A",
+      "previousWorkerRating": null,
+      "temporaryWorkerRating": null,
+      "previousTemporaryWorkerRating": null,
+      "previousRegisterDate": "2026-12-11",
+      "registerDate": "2026-12-15",
+      "sourceUrl": null,
+      "licence": "Open Government Licence v3.0 (Home Office, GOV.UK)"
+    },
+    {
+      "changeType": "added",
+      "organisationName": "A & D Murco Friendly Ltd",
+      "townCity": "Fishguard",
+      "county": null,
+      "previousLicences": null,
+      "currentLicences": [
+        "Worker (A rating)"
+      ],
+      "routesAdded": [
+        "Skilled Worker"
+      ],
+      "routesRemoved": [],
+      "workerRating": "A",
+      "previousWorkerRating": null,
+      "temporaryWorkerRating": null,
+      "previousTemporaryWorkerRating": null,
+      "previousRegisterDate": "2026-12-11",
+      "registerDate": "2026-12-15",
+      "sourceUrl": null,
+      "licence": "Open Government Licence v3.0 (Home Office, GOV.UK)"
+    },
+    {
+      "changeType": "added",
+      "organisationName": "ABC HOUSEWARE LIMITED",
+      "townCity": "Birmingham",
+      "county": null,
+      "previousLicences": null,
+      "currentLicences": [
+        "Worker (A rating)"
+      ],
+      "routesAdded": [
+        "Skilled Worker"
+      ],
+      "routesRemoved": [],
+      "workerRating": "A",
+      "previousWorkerRating": null,
+      "temporaryWorkerRating": null,
+      "previousTemporaryWorkerRating": null,
+      "previousRegisterDate": "2026-12-11",
+      "registerDate": "2026-12-15",
+      "sourceUrl": null,
+      "licence": "Open Government Licence v3.0 (Home Office, GOV.UK)"
+    },
+    {
+      "changeType": "added",
+      "organisationName": "Access Retail Limited",
+      "townCity": "Drumnadrochit",
+      "county": "Inverness",
+      "previousLicences": null,
+      "currentLicences": [
+        "Worker (A rating)"
+      ],
+      "routesAdded": [
+        "Skilled Worker"
+      ],
+      "routesRemoved": [],
+      "workerRating": "A",
+      "previousWorkerRating": null,
+      "temporaryWorkerRating": null,
+      "previousTemporaryWorkerRating": null,
+      "previousRegisterDate": "2026-12-11",
+      "registerDate": "2026-12-15",
+      "sourceUrl": null,
+      "licence": "Open Government Licence v3.0 (Home Office, GOV.UK)"
+    },
+    {
+      "changeType": "added",
+      "organisationName": "ACE FUELS LIMITED",
+      "townCity": "Maidenhead",
+      "county": "Berkshire",
+      "previousLicences": null,
+      "currentLicences": [
+        "Worker (A rating)"
+      ],
+      "routesAdded": [
+        "Skilled Worker"
+      ],
+      "routesRemoved": [],
+      "workerRating": "A",
+      "previousWorkerRating": null,
+      "temporaryWorkerRating": null,
+      "previousTemporaryWorkerRating": null,
+      "previousRegisterDate": "2026-12-11",
+      "registerDate": "2026-12-15",
+      "sourceUrl": null,
+      "licence": "Open Government Licence v3.0 (Home Office, GOV.UK)"
+    }
+  ]
+}

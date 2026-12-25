@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apify-uk-visa-sponsor-register": {
+      "url": "https://mcp.apify.com?tools=viktorov_aa/uk-visa-sponsor-register"
+    }
+  },
+  "_comment": "Remote MCP server; the client signs in to your Apify account via OAuth, no token stored here. For clients that only support local stdio servers use instead: {\"command\":\"npx\",\"args\":[\"-y\",\"mcp-remote\",\"https://mcp.apify.com?tools=viktorov_aa/uk-visa-sponsor-register\"]}. Example prompt: 'Run the UK Visa Sponsor Register actor in changes mode with maxRows 5000 and list only the rows with changeType added.' The first changes run saves a baseline and returns no rows."
+}
