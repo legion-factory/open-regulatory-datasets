@@ -1,0 +1,7 @@
+187 new licensed sponsor(s) on the UK register (2026-12-11 -> 2026-12-15):
+- 515 Capital Limited (London): Skilled Worker
+- A & D Murco Friendly Ltd (Fishguard): Skilled Worker
+- ABC HOUSEWARE LIMITED (Birmingham): Skilled Worker
+- Access Retail Limited (Drumnadrochit): Skilled Worker
+- ACE FUELS LIMITED (Maidenhead): Skilled Worker
+... (182 more added rows in the full diff; the message lists every added row the run returns)
