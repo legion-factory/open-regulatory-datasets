@@ -1,0 +1,149 @@
+{
+  "name": "Chrome Web Store - weekly alert on new 1-star reviews (viktorov_aa/chrome-web-store-reviews)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "b1",
+      "name": "Every Monday 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Actor input for a weekly 1-star alert.\n// Put your extension id(s) or Chrome Web Store URLs in EXTENSIONS.\n// reviewsSince = 7 days ago, so only reviews from the last week are kept.\n// reviewSort \"recent\" makes the Actor stop at the first review older than reviewsSince.\nconst EXTENSIONS = [\"eimadpbcbfnmbkopoojfekhnkhdbieeh\"]; // Dark Reader, used in the sample\nconst since = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString().slice(0, 10);\nreturn [{ json: {\n  extensions: EXTENSIONS,\n  reviewSort: \"recent\",\n  minRating: 1,\n  maxRating: 1,\n  reviewsSince: since,\n  maxReviewsPerExtension: 100,\n  maxRows: 25 + EXTENSIONS.length * 100\n} }];"
+      },
+      "id": "b2",
+      "name": "Actor input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/viktorov_aa~chrome-web-store-reviews/run-sync-get-dataset-items?timeout=300",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 320000
+        }
+      },
+      "id": "b3",
+      "name": "Run Actor (sync)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Apify API token (Header Auth: name Authorization, value 'Bearer <YOUR_APIFY_TOKEN>')"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keep 1-star review rows. The dataset also has one \"extension\" row per extension\n// (details and rating split) and may have \"error\" rows.\n// Reviewer names (field \"author\") are deliberately not passed on.\nconst items = $input.all().map(i => i.json);\nconst details = Object.fromEntries(items.filter(r => r.type === \"extension\").map(r => [r.extensionId, r]));\nconst errors = items.filter(r => r.type === \"error\");\nconst reviews = items.filter(r => r.type === \"review\" && r.rating === 1);\nconst out = reviews.map(r => ({ json: {\n  extensionId: r.extensionId,\n  extensionName: r.extensionName,\n  url: r.url,\n  reviewId: r.reviewId,\n  rating: r.rating,\n  text: r.text,\n  date: r.date,\n  helpfulCount: r.helpfulCount,\n  extensionVersion: r.extensionVersion,\n  developerReply: r.developerReply,\n  extensionRating: details[r.extensionId] ? details[r.extensionId].rating : null\n} }));\nif (errors.length) out.push({ json: { errors: errors.map(e => ({ extensionId: e.extensionId, error: e.error })) } });\nreturn out;"
+      },
+      "id": "b4",
+      "name": "Keep 1-star reviews",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One alert message if there is at least one new 1-star review.\nconst rows = $input.all().map(i => i.json).filter(r => r.reviewId);\nif (rows.length === 0) return [];\nconst byExt = {};\nfor (const r of rows) (byExt[r.extensionName || r.extensionId] ||= []).push(r);\nconst parts = Object.entries(byExt).map(([name, rs]) =>\n  `${name}: ${rs.length} new 1-star review(s)\\n` + rs.map(r => `- ${r.date} (v${r.extensionVersion || \"?\"}): ${r.text}`).join(\"\\n\"));\nreturn [{ json: { oneStarReviews: rows.length, message: parts.join(\"\\n\\n\") } }];"
+      },
+      "id": "b5",
+      "name": "Build alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every Monday 09:00": {
+      "main": [
+        [
+          {
+            "node": "Actor input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actor input": {
+      "main": [
+        [
+          {
+            "node": "Run Actor (sync)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Actor (sync)": {
+      "main": [
+        [
+          {
+            "node": "Keep 1-star reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep 1-star reviews": {
+      "main": [
+        [
+          {
+            "node": "Build alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "note": "No token in this file. Create an n8n Header Auth credential with Name=Authorization and Value='Bearer <YOUR_APIFY_TOKEN>', then select it in 'Run Actor (sync)'. Edit EXTENSIONS in 'Actor input'. Connect your own notification node after 'Build alert'."
+  },
+  "pinData": {}
+}

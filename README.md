@@ -87,6 +87,8 @@ The key output fields are the column headers of the matching file in `data/`. Th
 
 Copy-paste n8n workflow and MCP config for weekly new UK visa sponsors: [templates/uk-visa-sponsor-register-weekly-new-sponsors](templates/uk-visa-sponsor-register-weekly-new-sponsors/). Actor: [UK Visa Sponsor Register](https://apify.com/viktorov_aa/uk-visa-sponsor-register?utm_source=github&utm_medium=template&utm_campaign=uk-visa-sponsor-register).
 
+Copy-paste n8n workflow and MCP config for a weekly alert on new 1-star Chrome Web Store reviews: [templates/chrome-web-store-reviews-1-star-alert](templates/chrome-web-store-reviews-1-star-alert/). Actor: [Chrome Web Store Reviews Scraper](https://apify.com/viktorov_aa/chrome-web-store-reviews?utm_source=github&utm_medium=template&utm_campaign=chrome-web-store-reviews).
+
 ## Related reading on legion-factory.dev
 
 - EDQM CEP certificates: [Who holds CEP certificates: India 38%, China 18%. A look at all 9,600 EDQM records](https://legion-factory.dev/blog/en/products/edqm-cep-certificates/?utm_source=github&utm_medium=dataset&utm_campaign=edqm-cep-certificates) (Legion Factory blog)
