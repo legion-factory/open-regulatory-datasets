@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apify-chrome-web-store-reviews": {
+      "url": "https://mcp.apify.com?tools=viktorov_aa/chrome-web-store-reviews"
+    }
+  },
+  "_comment": "Remote MCP server; the client signs in to your Apify account via OAuth, no token stored here. For clients that only support local stdio servers use instead: {\"command\":\"npx\",\"args\":[\"-y\",\"mcp-remote\",\"https://mcp.apify.com?tools=viktorov_aa/chrome-web-store-reviews\"]}. Example prompt: 'Run Chrome Web Store Reviews Scraper for extension <id> with reviewSort recent, minRating 1, maxRating 1 and reviewsSince <date 7 days ago>; list the review date, version and text of each 1-star review.'"
+}

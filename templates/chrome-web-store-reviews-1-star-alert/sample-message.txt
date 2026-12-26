@@ -1,0 +1,6 @@
+Dark Reader: 5 new 1-star review(s)
+- 2026-11-26 (v4.9.135): It affect the speed of opening a site. I notice every page bcome slower to load because of this extension
+- 2026-11-20 (v4.9.135): Broken.
+- 2026-11-10 (v4.9.135): Would be cool if I could get this to work for one website, but no matter how much I play around with the settings and read reddit posts on how to make only ONE website in dark mode it doesn't work. Settings are more convoluted than they need to be or they simply just aren't working as described.
+- 2026-11-10 (v4.9.135): bro wants me to pay 18 dollars CAD to use the extension 💀 gtfo. extensions should be free and open-source. find another way to make your cash lol
+- 2026-11-08 (v4.9.135): doesnt work anymore.
