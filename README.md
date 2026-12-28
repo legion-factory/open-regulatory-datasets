@@ -83,6 +83,39 @@ The key output fields are the column headers of the matching file in `data/`. Th
 
 </details>
 
+## FDA Orange Book via Apify MCP
+
+Which prescription product strengths have a calculated loss-of-exclusivity date in 2027? Try this Python 3 example on our [November 2026 snapshot](https://github.com/legion-factory/open-regulatory-datasets/blob/1967af6114105b2e5c514fd0801f17b33b03e90e/data/fda-orange-book-loe-2027-2030.csv). It uses a sample of 400 NDA product-strength rows covering 2027–2030. No Apify account is needed for the CSV.
+
+```python
+import csv
+from io import StringIO
+from urllib.request import urlopen
+
+url = "https://raw.githubusercontent.com/legion-factory/open-regulatory-datasets/1967af6114105b2e5c514fd0801f17b33b03e90e/data/fda-orange-book-loe-2027-2030.csv"
+with urlopen(url, timeout=30) as response:
+    rows = list(csv.DictReader(StringIO(response.read().decode("utf-8-sig"))))
+selected = [row for row in rows if row["loeYear"] == "2027"]
+dates = [row["lossOfExclusivityDate"] for row in selected]
+print(len(selected), len({row["ingredient"] for row in selected}), min(dates), max(dates))
+```
+
+Expected output is `75 42 2027-01-01 2027-12-28`. The 75 matching rows have 42 distinct ingredient labels, including combinations. The last two values are the earliest and latest calculated dates in this subset. The calculation uses the later of the last listed patent expiry (excluding patents flagged for delisting) and the last listed exclusivity expiry. It cannot establish a generic launch date.
+
+### Check a new edition
+
+Connect your MCP client to `https://mcp.apify.com?tools=viktorov_aa/fda-orange-book` over Streamable HTTP. Sign in to Apify with OAuth or configure a Bearer token in your client's secret settings. [Apify hosts the MCP server](https://docs.apify.com/mcp). We maintain the [FDA Orange Book Actor](https://apify.com/viktorov_aa/fda-orange-book) it exposes.
+
+Ask your assistant to run `viktorov_aa/fda-orange-book` with the following input and show the trade name, strength, listed patents, exclusivity dates and source edition for each result.
+
+```json
+{"applicationType":"N","marketingStatus":"RX","loeFrom":"2027-01-01","loeTo":"2027-12-31","maxProducts":25,"onlyNew":false}
+```
+
+This returns up to 25 matching rows from the current source. For a watchlist, narrow the filter by ingredient or application number. On the [Free plan](https://apify.com/viktorov_aa/fda-orange-book/pricing), 25 rows at $0.002 plus one default start at $0.00005 use $0.05005 of Apify credit. Check pricing before increasing the limit.
+
+With `onlyNew: true`, a new monthly edition can return every matching row again. To identify actual changes between editions, compare complete results by `productKey`, checking the patent, exclusivity and calculated date fields. A capped sample can miss records.
+
 ## Automation templates
 
 Copy-paste n8n workflow and MCP config for weekly new UK visa sponsors: [templates/uk-visa-sponsor-register-weekly-new-sponsors](templates/uk-visa-sponsor-register-weekly-new-sponsors/). Actor: [UK Visa Sponsor Register](https://apify.com/viktorov_aa/uk-visa-sponsor-register?utm_source=github&utm_medium=template&utm_campaign=uk-visa-sponsor-register).
